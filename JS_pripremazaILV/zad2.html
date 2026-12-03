@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        box-sizing: border-box;
+        margin: 0px;
+      }
+      .container button {
+        margin-top: 15px;
+        margin-left: 40%;
+        width: 20%;
+        height: 100px;
+        border-radius: 25px;
+        background-color: darkcyan;
+        color: white;
+        font-size: 50px;
+      }
+      .container .scoreview {
+        margin-top: 75px;
+        margin-left: 25%;
+        width: 50%;
+        height: 600px;
+      }
+      .time {
+        color: black;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 50px;
+        margin-left: 400px;
+      }
+      .stop {
+        background-color: red;
+      }
+      .go {
+        background-color: greenyellow;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="scoreview"><p class="time"></p></div>
+      <button class="start">START</button>
+      <button class="restart">RESTART</button>
+    </div>
+
+    <script>
+      let background = document.querySelector(".scoreview");
+      let startBtn = document.querySelector(".start");
+      let restartBtn = document.querySelector(".restart");
+      let timeScore = document.querySelector(".time");
+      let timer;
+
+      let startTime;
+      let gameStarted = false;
+      let gameWaiting = false;
+
+      background.classList.add("stop");
+
+      function randomNum() {
+        let min = 2;
+        let max = 5;
+        let rand = Math.floor(Math.random() * (max - min + 1) + min);
+
+        timer = setTimeout(function () {
+          background.classList.remove("stop");
+          background.classList.add("go");
+          startTime = Date.now();
+          gameStarted = true;
+        }, rand * 1000);
+      }
+
+      startBtn.addEventListener("click", function () {
+        if (!gameStarted && !gameWaiting) {
+          gameWaiting = true;
+          timeScore.textContent = "Wait for green...";
+          randomNum();
+        } else if (gameWaiting) {
+          timeScore.textContent = "Too soon!";
+        } else if (gameStarted) {
+          let reactionTime = Date.now() - startTime;
+          timeScore.textContent = reactionTime + " ms";
+          gameStarted = false;
+          gameWaiting = false;
+        }
+      });
+
+      restartBtn.addEventListener("click", function () {
+        clearTimeout(timer);
+        gameStarted = false;
+        gameWaiting = false;
+        background.classList.remove("go");
+        background.classList.add("stop");
+        timeScore.textContent = "";
+      });
+    </script>
+  </body>
+</html>

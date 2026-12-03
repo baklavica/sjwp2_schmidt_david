@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        box-sizing: border-box;
+      }
+      .container button {
+        margin: 8%;
+        margin-left: 325px;
+        width: 20%;
+        height: 150px;
+        border-radius: 10px;
+        background-color: darkcyan;
+        color: white;
+        font-size: 50px;
+      }
+
+      .active {
+        box-shadow: 0 3px 4px 0 #dbedf3;
+        opacity: 0.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button class="w drum">SNARE (W)</button>
+      <button class="a drum">KICK (A)</button>
+      <button class="s drum">CRASH (S)</button>
+      <button class="d drum">TOM1 (D)</button>
+    </div>
+
+    <script>
+      for (let i = 0; i < document.querySelectorAll(".drum"); i++) {
+        let drums = document
+          .querySelectorAll(".drum")
+          [i].addEventListener("click", function () {
+            let buttonInnerHTML = this.innerHTML;
+            makeSound(buttonInnerHTML);
+          });
+      }
+
+      function makeSound(key) {
+        btnAnim(key);
+        switch (key) {
+          case "w":
+            let snare = new Audio("../bubnjevi/sounds/snare.mp3");
+            snare.play();
+            break;
+          case "a":
+            let kick = new Audio("../bubnjevi/sounds/kick-bass.mp3");
+            kick.play();
+            break;
+          case "s":
+            let crash = new Audio("../bubnjevi/sounds/crash.mp3");
+            crash.play();
+            break;
+          case "d":
+            let tom1 = new Audio("../bubnjevi/sounds/tom-1.mp3");
+            tom1.play();
+            break;
+          default:
+            break;
+        }
+      }
+
+      function btnAnim(currentkey) {
+        let activeBtn = document.querySelector("." + currentkey);
+        activeBtn.classList.add("active");
+        setTimeout(function () {
+          activeBtn.classList.remove("active");
+        }, 100);
+      }
+
+      document.addEventListener("keydown", function (event) {
+        makeSound(event.key);
+      });
+    </script>
+  </body>
+</html>
