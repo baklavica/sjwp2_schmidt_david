@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>2. Reakcija na boju</title>
+    <style>
+        body { font-family: Arial; background: #eeeeee; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        #pravokutnik { width: 250px; height: 120px; background: gray; cursor: pointer; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>2. Reakcija na boju</h1>
+
+    <button id="pokreniIgru">Pokreni igru</button>
+    <div id="pravokutnik"></div>
+
+    <h3 id="rezultatReakcije">Vrijeme reakcije: -</h3>
+    <h3 id="najbolje">Najbolje vrijeme: -</h3>
+    <p id="poruka"></p>
+
+    <script>
+        let pocetak;
+        let aktivnaIgra = false;
+        let cekanje = false;
+        let timer;
+        let najboljeVrijeme = Infinity;
+
+        let pravokutnik = document.getElementById("pravokutnik");
+        let poruka = document.getElementById("poruka");
+
+        function pokreniIgru() {
+            if (aktivnaIgra || cekanje) {
+                return;
+            }
+
+            cekanje = true;
+            pravokutnik.style.backgroundColor = "gray";
+            poruka.textContent = "Pričekaj da se boja promijeni...";
+
+            let vrijeme = Math.random() * 3000 + 2000;
+
+            timer = setTimeout(function () {
+                pravokutnik.style.backgroundColor = "green";
+                pocetak = Date.now();
+                cekanje = false;
+                aktivnaIgra = true;
+                poruka.textContent = "KLIKNI!";
+            }, vrijeme);
+        }
+
+        function kliknutPravokutnik() {
+            if (cekanje) {
+                clearTimeout(timer);
+                cekanje = false;
+                poruka.textContent = "Prerano!";
+                pravokutnik.style.backgroundColor = "gray";
+            } else if (aktivnaIgra) {
+                let rezultat = Date.now() - pocetak;
+                aktivnaIgra = false;
+
+                document.getElementById("rezultatReakcije").textContent =
+                    "Vrijeme reakcije: " + rezultat + " ms";
+
+                if (rezultat < najboljeVrijeme) {
+                    najboljeVrijeme = rezultat;
+                    document.getElementById("najbolje").textContent =
+                        "Najbolje vrijeme: " + najboljeVrijeme + " ms";
+                }
+
+                poruka.textContent = "Bravo! Za novu rundu klikni Pokreni igru.";
+                pravokutnik.style.backgroundColor = "gray";
+            }
+        }
+
+        document.getElementById("pokreniIgru").addEventListener("click", pokreniIgru);
+        pravokutnik.addEventListener("click", kliknutPravokutnik);
+    </script>
+</body>
+</html>

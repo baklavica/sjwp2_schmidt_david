@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>5. Evidencija uređaja</title>
+    <style>
+        body { font-family: Arial; background: #eeeeee; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        .uredaj { padding: 10px; border: 1px solid gray; margin: 10px 0; background: white; }
+    </style>
+</head>
+<body>
+    <h1>5. Evidencija uređaja</h1>
+
+    <button id="samoNeispravni">Prikaži samo neispravne</button>
+    <button id="sviUredaji">Prikaži sve</button>
+
+    <div id="uredaji"></div>
+
+    <script>
+        function Uredaj(naziv, proizvodac, godinaProizvodnje, ispravan) {
+            this.naziv = naziv;
+            this.proizvodac = proizvodac;
+            this.godinaProizvodnje = godinaProizvodnje;
+            this.ispravan = ispravan;
+
+            this.prikaziPodatke = function () {
+                return this.naziv + " - " + this.proizvodac + " - " +
+                    this.godinaProizvodnje + " - " +
+                    (this.ispravan ? "Ispravan" : "Neispravan");
+            };
+
+            this.promijeniStanje = function () {
+                this.ispravan = !this.ispravan;
+            };
+        }
+
+        let listaUredaja = [
+            new Uredaj("Laptop", "HP", 2022, true),
+            new Uredaj("Mobitel", "Samsung", 2023, false),
+            new Uredaj("Tablet", "Apple", 2021, true),
+            new Uredaj("Monitor", "LG", 2020, false)
+        ];
+
+        let samoNeispravniAktivno = false;
+
+        function prikaziUredaje() {
+            let kontejner = document.getElementById("uredaji");
+            kontejner.innerHTML = "";
+
+            listaUredaja.forEach(function (uredaj) {
+                if (samoNeispravniAktivno && uredaj.ispravan) {
+                    return;
+                }
+
+                let div = document.createElement("div");
+                div.className = "uredaj";
+
+                let p = document.createElement("p");
+                p.textContent = uredaj.prikaziPodatke();
+
+                let gumb = document.createElement("button");
+                gumb.textContent = "Promijeni stanje";
+                gumb.addEventListener("click", function () {
+                    uredaj.promijeniStanje();
+                    prikaziUredaje();
+                });
+
+                div.appendChild(p);
+                div.appendChild(gumb);
+                kontejner.appendChild(div);
+            });
+        }
+
+        document.getElementById("samoNeispravni").addEventListener("click", function () {
+            samoNeispravniAktivno = true;
+            prikaziUredaje();
+        });
+
+        document.getElementById("sviUredaji").addEventListener("click", function () {
+            samoNeispravniAktivno = false;
+            prikaziUredaje();
+        });
+
+        prikaziUredaje();
+    </script>
+</body>
+</html>

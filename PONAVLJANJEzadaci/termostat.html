@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>4. Digitalni termostat</title>
+    <style>
+        body { font-family: Arial; background: #eeeeee; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>4. Digitalni termostat</h1>
+
+    <h3 id="stanjeTermostata"></h3>
+
+    <button id="ukljuci">Uključi</button>
+    <button id="iskljuci">Isključi</button>
+    <button id="povecaj">Povećaj temperaturu</button>
+    <button id="smanji">Smanji temperaturu</button>
+
+    <script>
+        let termostat = {
+            temperatura: 20,
+            zadanaTemperatura: 22,
+            ukljucen: false,
+
+            ukljuci: function () { this.ukljucen = true; },
+            iskljuci: function () { this.ukljucen = false; },
+
+            povecaj: function () {
+                if (this.ukljucen) this.zadanaTemperatura++;
+            },
+            smanji: function () {
+                if (this.ukljucen) this.zadanaTemperatura--;
+            },
+
+            prikaziStanje: function () {
+                let tekst = "Termostat: " + (this.ukljucen ? "uključen" : "isključen") +
+                    "<br>Trenutna temperatura: " + this.temperatura + " °C" +
+                    "<br>Zadana temperatura: " + this.zadanaTemperatura + " °C";
+
+                if (this.ukljucen && this.zadanaTemperatura > this.temperatura) {
+                    tekst += "<br>Grijanje uključeno";
+                }
+                return tekst;
+            }
+        };
+
+        function osvjeziTermostat() {
+            document.getElementById("stanjeTermostata").innerHTML = termostat.prikaziStanje();
+        }
+
+        function poveziGumb(id, metoda) {
+            document.getElementById(id).addEventListener("click", function () {
+                termostat[metoda]();
+                osvjeziTermostat();
+            });
+        }
+
+        poveziGumb("ukljuci", "ukljuci");
+        poveziGumb("iskljuci", "iskljuci");
+        poveziGumb("povecaj", "povecaj");
+        poveziGumb("smanji", "smanji");
+
+        osvjeziTermostat();
+    </script>
+</body>
+</html>

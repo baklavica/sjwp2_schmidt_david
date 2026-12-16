@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>1. Zvučna ploča</title>
+    <style>
+        body { font-family: Arial; background: #eeeeee; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>1. Zvučna ploča</h1>
+    <p>Zvučne datoteke stavi u mapu <b>zvukovi</b> (bubanj.mp3, zvono.mp3, pljesak.mp3, efekt.mp3).</p>
+
+    <button data-tipka="a">Bubanj (A)</button>
+    <button data-tipka="b">Zvono (B)</button>
+    <button data-tipka="c">Pljesak (C)</button>
+    <button data-tipka="d">Efekt (D)</button>
+
+    <h3 id="pritisnuta">Pritisnuta tipka: ništa</h3>
+    <h3 id="stanjeZvuka"></h3>
+
+    <script>
+        let zvukovi = {
+            a: { naziv: "bubanj",  datoteka: "zvukovi/bubanj.mp3" },
+            b: { naziv: "zvono",   datoteka: "zvukovi/zvono.mp3" },
+            c: { naziv: "pljesak", datoteka: "zvukovi/pljesak.mp3" },
+            d: { naziv: "efekt",   datoteka: "zvukovi/efekt.mp3" }
+        };
+
+        function pustiZvuk(zvuk) {
+            let audio = new Audio(zvuk.datoteka);
+            audio.play().catch(function () {
+                document.getElementById("stanjeZvuka").textContent =
+                    "Ne mogu reproducirati datoteku: " + zvuk.datoteka;
+            });
+            document.getElementById("stanjeZvuka").textContent =
+                "Pokrenut zvuk: " + zvuk.naziv;
+        }
+
+        function prikaziTipku(tipka) {
+            document.getElementById("pritisnuta").textContent =
+                "Pritisnuta tipka: " + tipka;
+        }
+
+        let gumbi = document.querySelectorAll("button[data-tipka]");
+        gumbi.forEach(function (gumb) {
+            gumb.addEventListener("click", function () {
+                let tipka = gumb.dataset.tipka;
+                prikaziTipku(tipka);
+                pustiZvuk(zvukovi[tipka]);
+            });
+        });
+
+        document.addEventListener("keydown", function (event) {
+            let tipka = event.key.toLowerCase();
+            prikaziTipku(tipka);
+
+            if (zvukovi[tipka]) {
+                pustiZvuk(zvukovi[tipka]);
+            } else {
+                document.getElementById("stanjeZvuka").textContent =
+                    "Nema zvuka za tu tipku";
+            }
+        });
+    </script>
+</body>
+</html>

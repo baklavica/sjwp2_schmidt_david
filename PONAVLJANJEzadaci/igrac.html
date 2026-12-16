@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>6. Mini igra</title>
+    <style>
+        body { font-family: Arial; background: #eeeeee; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        #prostor {
+            width: 400px; height: 250px; background: lightgray;
+            position: relative; border: 2px solid black; overflow: hidden;
+        }
+        #igrac { width: 30px; height: 30px; position: absolute; left: 0; top: 0; }
+        #cilj { width: 30px; height: 30px; background: gold; position: absolute; left: 340px; top: 190px; }
+    </style>
+</head>
+<body>
+    <h1>6. Mini igra - upravljanje likom</h1>
+    <p>Koristi strelice ili W, A, S, D. Dođi do zlatnog kvadrata!</p>
+
+    <div id="prostor">
+        <div id="cilj"></div>
+        <div id="igrac"></div>
+    </div>
+
+    <h3 id="poruka"></h3>
+    <button id="reset">Reset</button>
+
+    <script>
+        let igrac = {
+            x: 0,
+            y: 0,
+            brzina: 10,
+            boja: "blue",
+
+            pomakniLijevo: function () { this.x -= this.brzina; },
+            pomakniDesno: function () { this.x += this.brzina; },
+            pomakniGore: function () { this.y -= this.brzina; },
+            pomakniDolje: function () { this.y += this.brzina; }
+        };
+
+        let prostor = document.getElementById("prostor");
+        let igracEl = document.getElementById("igrac");
+        let ciljEl = document.getElementById("cilj");
+        let porukaEl = document.getElementById("poruka");
+
+        function provjeriCilj() {
+            let preklapaSe =
+                igrac.x < ciljEl.offsetLeft + ciljEl.offsetWidth &&
+                igrac.x + igracEl.offsetWidth > ciljEl.offsetLeft &&
+                igrac.y < ciljEl.offsetTop + ciljEl.offsetHeight &&
+                igrac.y + igracEl.offsetHeight > ciljEl.offsetTop;
+
+            porukaEl.textContent = preklapaSe ? "Bravo, uspio si!" : "";
+        }
+
+        function prikaziIgraca() {
+            let maxX = prostor.clientWidth - igracEl.offsetWidth;
+            let maxY = prostor.clientHeight - igracEl.offsetHeight;
+
+            igrac.x = Math.max(0, Math.min(maxX, igrac.x));
+            igrac.y = Math.max(0, Math.min(maxY, igrac.y));
+
+            igracEl.style.backgroundColor = igrac.boja;
+            igracEl.style.left = igrac.x + "px";
+            igracEl.style.top = igrac.y + "px";
+
+            provjeriCilj();
+        }
+
+        document.addEventListener("keydown", function (event) {
+            let tipka = event.key.toLowerCase();
+
+            if (tipka === "arrowleft" || tipka === "a") {
+                igrac.pomakniLijevo();
+            } else if (tipka === "arrowright" || tipka === "d") {
+                igrac.pomakniDesno();
+            } else if (tipka === "arrowup" || tipka === "w") {
+                igrac.pomakniGore();
+            } else if (tipka === "arrowdown" || tipka === "s") {
+                igrac.pomakniDolje();
+            } else {
+                return;
+            }
+
+            event.preventDefault();
+            prikaziIgraca();
+        });
+
+        document.getElementById("reset").addEventListener("click", function () {
+            igrac.x = 0;
+            igrac.y = 0;
+            prikaziIgraca();
+        });
+
+        prikaziIgraca();
+    </script>
+</body>
+</html>

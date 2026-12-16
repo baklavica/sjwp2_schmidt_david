@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>3. Kviz</title>
+    <style>
+        body { font-family: Arial; background: #eeeeee; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>3. Kviz s vremenskim ograničenjem</h1>
+
+    <h3 id="pitanje"></h3>
+    <div id="odgovori"></div>
+    <h3 id="rezultatKviza"></h3>
+
+    <script>
+        let pitanja = [
+            { pitanje: "Koji je od ovih programski jezik?", odgovori: ["HTML", "JavaScript", "CSS"], tocno: 1 },
+            { pitanje: "Što radi getElementById()?", odgovori: ["Dohvaća element", "Briše element", "Stvara objekt"], tocno: 0 },
+            { pitanje: "Koliko je 1000 ms?", odgovori: ["10 sekundi", "1 sekunda", "100 sekundi"], tocno: 1 },
+            { pitanje: "Što radi setTimeout()?", odgovori: ["Odgađa funkciju", "Briše funkciju", "Mijenja boju"], tocno: 0 },
+            { pitanje: "Što označava this?", odgovori: ["HTML", "Trenutni objekt", "Tipku"], tocno: 1 }
+        ];
+
+        let trenutni = 0;
+        let bodovi = 0;
+        let odgovoreno = false;
+        let timerKviz;
+
+        let pitanjeEl = document.getElementById("pitanje");
+        let odgovoriEl = document.getElementById("odgovori");
+        let rezultatEl = document.getElementById("rezultatKviza");
+
+        function sljedecePitanje() {
+            trenutni++;
+            prikaziPitanje();
+        }
+
+        function prikaziKraj() {
+            pitanjeEl.textContent = "Kviz završen!";
+            odgovoriEl.innerHTML = "";
+            rezultatEl.textContent = "Točnih odgovora: " + bodovi + " / " + pitanja.length;
+
+            let novi = document.createElement("button");
+            novi.textContent = "Nova igra";
+            novi.addEventListener("click", function () {
+                trenutni = 0;
+                bodovi = 0;
+                prikaziPitanje();
+            });
+            odgovoriEl.appendChild(novi);
+        }
+
+        function prikaziPitanje() {
+            odgovoreno = false;
+
+            if (trenutni >= pitanja.length) {
+                prikaziKraj();
+                return;
+            }
+
+            let p = pitanja[trenutni];
+            pitanjeEl.textContent = p.pitanje;
+            odgovoriEl.innerHTML = "";
+
+            for (let i = 0; i < p.odgovori.length; i++) {
+                let gumb = document.createElement("button");
+                gumb.textContent = p.odgovori[i];
+                gumb.addEventListener("click", function () {
+                    provjeri(i);
+                });
+                odgovoriEl.appendChild(gumb);
+            }
+
+            rezultatEl.textContent = "Vrijeme: 10 sekundi";
+
+            clearTimeout(timerKviz);
+            timerKviz = setTimeout(function () {
+                if (!odgovoreno) {
+                    odgovoreno = true;
+                    rezultatEl.textContent = "Vrijeme je isteklo!";
+                    setTimeout(sljedecePitanje, 2000);
+                }
+            }, 10000);
+        }
+
+        function provjeri(odgovor) {
+            if (odgovoreno) return;
+            odgovoreno = true;
+            clearTimeout(timerKviz);
+
+            if (odgovor === pitanja[trenutni].tocno) {
+                bodovi++;
+                rezultatEl.textContent = "Točan odgovor!";
+            } else {
+                rezultatEl.textContent = "Netočan odgovor!";
+            }
+
+            setTimeout(sljedecePitanje, 2000);
+        }
+
+        prikaziPitanje();
+    </script>
+</body>
+</html>
