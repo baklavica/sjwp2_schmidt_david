@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vježba 3 – Objekt</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #eeeeee; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Bankovni račun</h1>
+
+    <h3 id="stanje"></h3>
+
+    <input type="number" id="iznos" placeholder="Iznos">
+    <button id="uplati">Uplati</button>
+    <button id="isplati">Isplati</button>
+
+    <p id="poruka"></p>
+
+    <script>
+        let bankovniRacun = {
+            vlasnik: "Ana Anić",
+            stanje: 100,
+            aktivan: true,
+
+            uplati: function (iznos) {
+                if (iznos > 0) {
+                    this.stanje += iznos;
+                    return true;
+                }
+                return false;
+            },
+
+            isplati: function (iznos) {
+                if (iznos > 0 && iznos <= this.stanje) {
+                    this.stanje -= iznos;
+                    return true;
+                }
+                return false;
+            },
+
+            prikaziStanje: function () {
+                return "Vlasnik: " + this.vlasnik + " | Stanje: " + this.stanje + " €";
+            }
+        };
+
+        let stanjeEl = document.getElementById("stanje");
+        let porukaEl = document.getElementById("poruka");
+        let iznosEl = document.getElementById("iznos");
+
+        function osvjezi() {
+            stanjeEl.textContent = bankovniRacun.prikaziStanje();
+        }
+
+        function poruka(tekst, uspjeh) {
+            porukaEl.textContent = tekst;
+            porukaEl.style.color = uspjeh ? "green" : "red";
+        }
+
+        document.getElementById("uplati").addEventListener("click", function () {
+            let iznos = Number(iznosEl.value);
+            if (bankovniRacun.uplati(iznos)) {
+                poruka("Uplata uspješna.", true);
+            } else {
+                poruka("Neispravan iznos!", false);
+            }
+            osvjezi();
+        });
+
+        document.getElementById("isplati").addEventListener("click", function () {
+            let iznos = Number(iznosEl.value);
+            if (bankovniRacun.isplati(iznos)) {
+                poruka("Isplata uspješna.", true);
+            } else {
+                poruka("Isplata nije moguća (nedovoljno sredstava ili neispravan iznos)!", false);
+            }
+            osvjezi();
+        });
+
+        osvjezi();
+    </script>
+</body>
+</html>

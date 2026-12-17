@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vježba 2 – DOM lista</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #eeeeee; }
+        button { padding: 6px 10px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; }
+        li { cursor: pointer; margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <h1>Lista zadataka</h1>
+
+    <input type="text" id="unos" placeholder="Nova stavka">
+    <button id="dodaj">Dodaj</button>
+
+    <ul id="lista"></ul>
+    <h3 id="brojac"></h3>
+
+    <script>
+        let lista = document.getElementById("lista");
+        let unos = document.getElementById("unos");
+
+        function osvjeziBrojac() {
+            document.getElementById("brojac").textContent =
+                "Broj stavki: " + lista.children.length;
+        }
+
+        function dodajStavku() {
+            let tekst = unos.value.trim();
+            if (tekst === "") {
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            let span = document.createElement("span");
+            span.textContent = tekst;
+            span.addEventListener("click", function () {
+                if (span.style.textDecoration === "line-through") {
+                    span.style.textDecoration = "none";
+                } else {
+                    span.style.textDecoration = "line-through";
+                }
+            });
+
+            let gumb = document.createElement("button");
+            gumb.textContent = "Obriši";
+            gumb.addEventListener("click", function () {
+                li.remove();
+                osvjeziBrojac();
+            });
+
+            li.appendChild(span);
+            li.appendChild(gumb);
+            lista.appendChild(li);
+
+            unos.value = "";
+            osvjeziBrojac();
+        }
+
+        document.getElementById("dodaj").addEventListener("click", dodajStavku);
+        osvjeziBrojac();
+    </script>
+</body>
+</html>

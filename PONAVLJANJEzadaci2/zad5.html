@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vježba 5 – Pogodi broj</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #eeeeee; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; width: 80px; }
+    </style>
+</head>
+<body>
+    <h1>Pogodi broj (1 – 20)</h1>
+
+    <input type="number" id="unos" min="1" max="20">
+    <button id="pogodi">Pogodi</button>
+    <button id="novaIgra">Nova igra</button>
+
+    <h3 id="poruka"></h3>
+    <p id="pokusaji"></p>
+    <p id="vrijeme"></p>
+    <p id="najbolje">Najbolji rezultat: -</p>
+
+    <script>
+        const TRAJANJE = 30;
+
+        let igra = {
+            broj: 0,
+            pokusaji: 0,
+            zavrsena: false,
+            najbolje: Infinity,
+
+            nova: function () {
+                this.broj = Math.floor(Math.random() * 20) + 1;
+                this.pokusaji = 0;
+                this.zavrsena = false;
+            },
+
+            provjeri: function (pokusaj) {
+                this.pokusaji++;
+                if (pokusaj < this.broj) return "Premalo";
+                if (pokusaj > this.broj) return "Previše";
+                this.zavrsena = true;
+                if (this.pokusaji < this.najbolje) {
+                    this.najbolje = this.pokusaji;
+                }
+                return "Pogodak!";
+            }
+        };
+
+        let unos = document.getElementById("unos");
+        let porukaEl = document.getElementById("poruka");
+        let pokusajiEl = document.getElementById("pokusaji");
+        let vrijemeEl = document.getElementById("vrijeme");
+        let najboljeEl = document.getElementById("najbolje");
+
+        let preostalo = TRAJANJE;
+        let interval;
+
+        function prikaziPokusaje() {
+            pokusajiEl.textContent = "Broj pokušaja: " + igra.pokusaji;
+        }
+
+        function zaustaviTimer() {
+            clearInterval(interval);
+        }
+
+        function pokreniTimer() {
+            zaustaviTimer();
+            preostalo = TRAJANJE;
+            vrijemeEl.textContent = "Preostalo vrijeme: " + preostalo + " s";
+
+            interval = setInterval(function () {
+                preostalo--;
+                vrijemeEl.textContent = "Preostalo vrijeme: " + preostalo + " s";
+
+                if (preostalo <= 0) {
+                    zaustaviTimer();
+                    igra.zavrsena = true;
+                    porukaEl.textContent = "Vrijeme je isteklo! Traženi broj je " + igra.broj + ".";
+                }
+            }, 1000);
+        }
+
+        function novaIgra() {
+            igra.nova();
+            unos.value = "";
+            porukaEl.textContent = "Pogodi broj između 1 i 20.";
+            prikaziPokusaje();
+            pokreniTimer();
+        }
+
+        function pogodi() {
+            if (igra.zavrsena) {
+                return;
+            }
+
+            let broj = Number(unos.value);
+            if (unos.value === "" || broj < 1 || broj > 20) {
+                porukaEl.textContent = "Unesi broj između 1 i 20.";
+                return;
+            }
+
+            let rezultat = igra.provjeri(broj);
+            porukaEl.textContent = rezultat;
+            prikaziPokusaje();
+
+            if (igra.zavrsena) {
+                zaustaviTimer();
+                najboljeEl.textContent = "Najbolji rezultat: " + igra.najbolje + " pokušaja";
+            }
+
+            unos.value = "";
+        }
+
+        document.getElementById("pogodi").addEventListener("click", pogodi);
+        document.getElementById("novaIgra").addEventListener("click", novaIgra);
+        unos.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                pogodi();
+            }
+        });
+
+        novaIgra();
+    </script>
+</body>
+</html>

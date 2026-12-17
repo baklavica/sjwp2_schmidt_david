@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vježba 1 – DOM</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #eeeeee; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        #kutija { width: 250px; height: 120px; background: lightgray; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1 id="naslov">Naslov stranice</h1>
+    <p id="opis" style="font-size: 16px;">Ovo je opis koji se može povećavati.</p>
+    <div id="kutija"></div>
+
+    <button id="crveno">Crveno</button>
+    <button id="velicina">Veličina</button>
+    <button id="sakrij">Sakrij/Prikaži</button>
+
+    <script>
+        let naslov = document.getElementById("naslov");
+        let opis = document.getElementById("opis");
+        let kutija = document.getElementById("kutija");
+
+        document.getElementById("crveno").addEventListener("click", function () {
+            kutija.style.backgroundColor = "red";
+            naslov.textContent = "Crvena boja";
+        });
+
+        document.getElementById("velicina").addEventListener("click", function () {
+            let trenutna = parseInt(opis.style.fontSize);
+            opis.style.fontSize = (trenutna + 2) + "px";
+        });
+
+        document.getElementById("sakrij").addEventListener("click", function () {
+            if (kutija.style.display === "none") {
+                kutija.style.display = "block";
+            } else {
+                kutija.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
