@@ -1,79 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hr">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Vježba 4 – Semafor</title>
     <style>
-        body { font-family: Arial; padding: 20px; background: #eeeeee; }
-        button { padding: 10px; margin: 5px; cursor: pointer; }
-        #semafor { background: #222; width: 100px; padding: 15px; border-radius: 12px; }
-        .svjetlo { width: 70px; height: 70px; border-radius: 50%; background: gray; margin: 10px auto; }
+      body {
+        font-family: Arial;
+        padding: 20px;
+        background: #eeeeee;
+      }
+      button {
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+      }
+      #semafor {
+        background: #222;
+        width: 100px;
+        padding: 15px;
+        border-radius: 12px;
+      }
+      .svjetlo {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: gray;
+        margin: 10px auto;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Semafor za pješake</h1>
 
     <div id="semafor">
-        <div class="svjetlo" id="crveno"></div>
-        <div class="svjetlo" id="zeleno"></div>
+      <div class="svjetlo" id="crveno"></div>
+      <div class="svjetlo" id="zeleno"></div>
     </div>
 
     <button id="pokreni">Pokreni</button>
     <button id="zaustavi">Zaustavi</button>
 
     <script>
-        let crveno = document.getElementById("crveno");
-        let zeleno = document.getElementById("zeleno");
-        let gumbPokreni = document.getElementById("pokreni");
+      let crveno = document.getElementById("crveno");
+      let zeleno = document.getElementById("zeleno");
+      let gumbPokreni = document.getElementById("pokreni");
 
-        let radi = false;
-        let timeri = [];
+      let radi = false;
+      let timeri = [];
 
-        function zakazi(funkcija, ms) {
-            timeri.push(setTimeout(funkcija, ms));
+      function zakazi(funkcija, ms) {
+        timeri.push(setTimeout(funkcija, ms));
+      }
+
+      function postaviSvjetlo(stanje) {
+        crveno.style.backgroundColor = stanje === "crveno" ? "red" : "gray";
+        zeleno.style.backgroundColor =
+          stanje === "zeleno" ? "limegreen" : "gray";
+      }
+
+      function pokreni() {
+        if (radi) {
+          return;
+        }
+        radi = true;
+        gumbPokreni.disabled = true;
+
+        postaviSvjetlo("crveno"); // 0 s – 3 s crveno
+        zakazi(function () {
+          postaviSvjetlo("zeleno");
+        }, 3000); // 3 s – 6 s zeleno
+
+        // 6 s – 9 s zeleno treperi 3 puta (svakih 500 ms)
+        for (let i = 0; i < 6; i++) {
+          zakazi(
+            function () {
+              postaviSvjetlo(i % 2 === 0 ? "nista" : "zeleno");
+            },
+            6000 + i * 500,
+          );
         }
 
-        function postaviSvjetlo(stanje) {
-            crveno.style.backgroundColor = stanje === "crveno" ? "red" : "gray";
-            zeleno.style.backgroundColor = stanje === "zeleno" ? "limegreen" : "gray";
-        }
+        zakazi(function () {
+          // 9 s – crveno, kraj
+          postaviSvjetlo("crveno");
+          radi = false;
+          gumbPokreni.disabled = false;
+        }, 9000);
+      }
 
-        function pokreni() {
-            if (radi) {
-                return;
-            }
-            radi = true;
-            gumbPokreni.disabled = true;
-
-            postaviSvjetlo("crveno");                       // 0 s – 3 s crveno
-            zakazi(function () { postaviSvjetlo("zeleno"); }, 3000);   // 3 s – 6 s zeleno
-
-            // 6 s – 9 s zeleno treperi 3 puta (svakih 500 ms)
-            for (let i = 0; i < 6; i++) {
-                zakazi(function () {
-                    postaviSvjetlo(i % 2 === 0 ? "nista" : "zeleno");
-                }, 6000 + i * 500);
-            }
-
-            zakazi(function () {                             // 9 s – crveno, kraj
-                postaviSvjetlo("crveno");
-                radi = false;
-                gumbPokreni.disabled = false;
-            }, 9000);
-        }
-
-        function zaustavi() {
-            timeri.forEach(clearTimeout);
-            timeri = [];
-            radi = false;
-            gumbPokreni.disabled = false;
-            postaviSvjetlo("nista");
-        }
-
-        gumbPokreni.addEventListener("click", pokreni);
-        document.getElementById("zaustavi").addEventListener("click", zaustavi);
-
+      function zaustavi() {
+        timeri.forEach(clearTimeout);
+        timeri = [];
+        radi = false;
+        gumbPokreni.disabled = false;
         postaviSvjetlo("nista");
+      }
+
+      gumbPokreni.addEventListener("click", pokreni);
+      document.getElementById("zaustavi").addEventListener("click", zaustavi);
+
+      postaviSvjetlo("nista");
     </script>
-</body>
+  </body>
 </html>

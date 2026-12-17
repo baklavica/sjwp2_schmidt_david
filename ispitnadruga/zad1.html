@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Dobrodošli</h1>
+    <input type="text" id="ime" placeholder="Vaše ime" />
+    <button id="gumb">Prikaži poruku</button>
+    <p id="poruka"></p>
+
+    <script>
+      let ime = document.getElementById("ime");
+      let gumb = document.getElementById("gumb");
+      let poruka = document.getElementById("poruka");
+
+      gumb.addEventListener("click", function () {
+        let unesenoIme = ime.value.trim();
+
+        if (unesenoIme === "") {
+          poruka.textContent = "Molimo unesite ime!";
+        } else {
+          poruka.textContent =
+            "Pozdrav, " + unesenoIme + "! Dobrodošao na stranicu.";
+        }
+      });
+    </script>
+  </body>
+</html>

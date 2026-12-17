@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Automobil</h1>
+    <p id="odlomak1"></p>
+    <p id="odlomak2"></p>
+    <p id="odlomak3"></p>
+    <p id="brzina"></p>
+    <button id="ubrzaj">Ubrzaj</button>
+    <button id="uspori">Uspori</button>
+    <script>
+      let odlomak1 = document.getElementById("odlomak1");
+      let odlomak2 = document.getElementById("odlomak2");
+      let odlomak3 = document.getElementById("odlomak3");
+      let brzina = document.getElementById("brzina");
+      let ubrzaj = document.getElementById("ubrzaj");
+      let uspori = document.getElementById("uspori");
+
+      function Automobil(marka, model, godina, brzina) {
+        this.marka = marka;
+        this.model = model;
+        this.godina = godina;
+        this.brzina = brzina;
+      }
+
+      let bmw = new Automobil("BMW", "E60", 2008, 180);
+
+      odlomak1.textContent = bmw.marka;
+      odlomak2.textContent = bmw.model;
+      odlomak3.textContent = bmw.godina;
+      brzina.textContent = bmw.brzina;
+
+      function prikaziPodatke() {
+        odlomak1.textContent = bmw.marka;
+        odlomak2.textContent = bmw.model;
+        odlomak3.textContent = bmw.godina;
+        brzina.textContent = bmw.brzina;
+      }
+
+      ubrzaj.addEventListener("click", function () {
+        bmw.brzina += 10;
+        prikaziPodatke();
+      });
+      uspori.addEventListener("click", function () {
+        if (bmw.brzina <= 10) {
+          return;
+        } else {
+          bmw.brzina -= 10;
+          prikaziPodatke();
+        }
+      });
+    </script>
+  </body>
+</html>

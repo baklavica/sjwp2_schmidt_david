@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      #pravokutnik {
+        width: 400px;
+        height: 250px;
+        background-color: gray;
+        cursor: pointer;
+        margin: 15px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Test brzine reakcije</h1>
+    <button id="pokreni">Započni test</button>
+    <div id="pravokutnik">Čekaj</div>
+    <p id="reakcija"></p>
+
+    <script>
+      let pokreni = document.getElementById("pokreni");
+      let pravokutnik = document.getElementById("pravokutnik");
+      let reakcija = document.getElementById("reakcija");
+      let testReakcije = {
+        vrijemePocetka: 0,
+        vrijemeReakcije: 0,
+        pokrenut: false,
+        pokreni: function () {
+          this.pokrenut = true;
+          this.vrijemePocetka = 0;
+          this.vrijemeReakcije = 0;
+
+          pravokutnik.style.backgroundColor = "red";
+          pravokutnik.textContent = "Čekaj";
+          reakcija.textContent = "";
+          let vrijeme = Math.random() * 3000 + 2000;
+          setTimeout(() => {
+            this.prikaziSignal();
+          }, vrijeme);
+        },
+        prikaziSignal: function () {
+          pravokutnik.style.backgroundColor = "green";
+          pravokutnik.textContent = "Klikni";
+          this.vrijemePocetka = new Date();
+        },
+        izmjeriReakciju: function () {
+          if (
+            this.pokrenut &&
+            this.vrijemePocetka !== 0 &&
+            pravokutnik.style.backgroundColor === "green"
+          ) {
+            this.vrijemeReakcije = new Date() - this.vrijemePocetka;
+            reakcija.textContent =
+              "Vrijeme reakcije: " + this.vrijemeReakcije + " ms";
+            pravokutnik.style.backgroundColor = "gray";
+            pravokutnik.textContent = "Kraj";
+            this.pokrenut = false;
+          }
+        },
+      };
+
+      pokreni.addEventListener("click", function () {
+        testReakcije.pokreni();
+      });
+
+      pravokutnik.addEventListener("click", function () {
+        testReakcije.izmjeriReakciju();
+      });
+    </script>
+  </body>
+</html>

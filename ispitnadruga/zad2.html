@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Promjena izgleda</h1>
+    <p id="odlomak">Ovdje možete viditi kako se boje mijenjaju</p>
+    <button id="crvena">crvena</button>
+    <button id="plava">plava</button>
+    <button id="zelena">zelena</button>
+    <script>
+      let crvenibtn = document.getElementById("crvena");
+      let plavibtn = document.getElementById("plava");
+      let zelenibtn = document.getElementById("zelena");
+      let odlomak = document.getElementById("odlomak");
+
+      crvenibtn.addEventListener("click", function () {
+        odlomak.style.color = "red";
+      });
+
+      plavibtn.addEventListener("click", function () {
+        odlomak.style.color = "blue";
+      });
+
+      zelenibtn.addEventListener("click", function () {
+        odlomak.style.color = "green";
+      });
+    </script>
+  </body>
+</html>

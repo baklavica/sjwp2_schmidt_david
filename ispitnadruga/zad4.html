@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      #semafor {
+        background: #222;
+        width: 100px;
+        padding: 15px;
+        border-radius: 12px;
+      }
+
+      .svjetlo {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: gray;
+        margin: 10px auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Semafor</h1>
+
+    <div id="semafor">
+      <div class="svjetlo" id="crveno"></div>
+      <div class="svjetlo" id="zuto"></div>
+      <div class="svjetlo" id="zeleno"></div>
+    </div>
+
+    <button id="pokreni">Pokreni</button>
+    <button id="zaustavi">Zaustavi</button>
+
+    <script>
+      let crveno = document.getElementById("crveno");
+      let zuto = document.getElementById("zuto");
+      let zeleno = document.getElementById("zeleno");
+
+      let timer = null;
+      let radi = false;
+
+      let semafor = {
+        trenutnoSvjetlo: -1,
+
+        promijeniSvjetlo: function () {
+          crveno.style.backgroundColor = "gray";
+          zuto.style.backgroundColor = "gray";
+          zeleno.style.backgroundColor = "gray";
+
+          this.trenutnoSvjetlo++;
+
+          if (this.trenutnoSvjetlo > 3) {
+            this.trenutnoSvjetlo = 0;
+          }
+
+          if (this.trenutnoSvjetlo === 0) {
+            crveno.style.backgroundColor = "red";
+          }
+
+          if (this.trenutnoSvjetlo === 1) {
+            crveno.style.backgroundColor = "red";
+            zuto.style.backgroundColor = "yellow";
+          }
+
+          if (this.trenutnoSvjetlo === 2) {
+            zeleno.style.backgroundColor = "limegreen";
+          }
+
+          if (this.trenutnoSvjetlo === 3) {
+            zuto.style.backgroundColor = "yellow";
+          }
+        },
+      };
+
+      function pokreni() {
+        if (radi) return;
+        radi = true;
+        function sljedeciKorak() {
+          if (!radi) return;
+          semafor.promijeniSvjetlo();
+          timer = setTimeout(sljedeciKorak, 2000);
+        }
+        sljedeciKorak();
+      }
+
+      function zaustavi() {
+        radi = false;
+        clearTimeout(timer);
+        timer = null;
+      }
+
+      document.getElementById("pokreni").addEventListener("click", pokreni);
+      document.getElementById("zaustavi").addEventListener("click", zaustavi);
+    </script>
+  </body>
+</html>
